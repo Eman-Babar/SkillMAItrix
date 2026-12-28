@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.api.schemas import LoginRequest, OrganizationRegistration, TokenResponse
 from app.core.security import create_access_token, hash_password, verify_password
+from app.core.dependencies import get_current_user, require_roles
 from app.db.session import get_db
 from app.models.core import Organization, User, UserRole, UserStatus
 
@@ -66,3 +67,21 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)):
 
     token = create_access_token(str(user.id), str(user.organization_id), user.role.value)
     return TokenResponse(access_token=token)
+
+
+@router.get("/me")
+def me(current_user: User = Depends(get_current_user)):
+    return {
+        "id": str(current_user.id),
+        "organization_id": str(current_user.organization_id),
+        "full_name": current_user.full_name,
+        "email": current_user.email,
+        "role": current_user.role.value,
+        "status": current_user.status.value,
+        "email_verified": current_user.email_verified,
+    }
+
+
+@router.get("/admin-check")
+def admin_check(current_user: User = Depends(require_roles(UserRole.ORGANIZATION_ADMIN))):
+    return {"allowed": True, "role": current_user.role.value}

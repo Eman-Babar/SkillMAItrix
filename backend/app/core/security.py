@@ -27,3 +27,10 @@ def create_access_token(subject: str, organization_id: str, role: str) -> str:
         "type": "access",
     }
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+
+
+def decode_access_token(token: str) -> dict:
+    payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+    if payload.get("type") != "access":
+        raise ValueError("Invalid token type")
+    return payload
