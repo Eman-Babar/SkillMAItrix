@@ -1,0 +1,110 @@
+:root {
+  --smx-bg: #f8fafc;
+  --smx-surface: #ffffff;
+  --smx-sidebar: #0f172a;
+  --smx-border: #e2e8f0;
+  --smx-text: #0f172a;
+  --smx-text-muted: #475569;
+  --smx-primary: #4f46e5;
+  --smx-primary-hover: #4338ca;
+  --smx-danger: #e11d48;
+  --smx-success: #059669;
+}
+
+@layer base {
+  body {
+    background-color: var(--smx-bg);
+    color: var(--smx-text);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Shared primitives */
+.smx-card {
+  @apply rounded-2xl border border-slate-200 bg-white p-6 shadow-xs;
+}
+
+.smx-card-lg {
+  @apply rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-8;
+}
+
+.smx-label {
+  @apply block text-xs font-medium text-slate-700;
+}
+
+.smx-label-md {
+  @apply block text-sm font-medium text-slate-700;
+}
+
+.smx-input {
+  @apply mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20;
+}
+
+.smx-input-icon {
+  @apply w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20;
+}
+
+.smx-select {
+  @apply rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20;
+}
+
+.smx-btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.smx-btn-dark {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60;
+}
+
+.smx-btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50;
+}
+
+.smx-btn-danger-outline {
+  @apply inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100;
+}
+
+.smx-alert-error {
+  @apply flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700;
+}
+
+.smx-alert-success {
+  @apply flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-800;
+}
+
+.smx-alert-warning {
+  @apply flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm text-amber-800;
+}
+
+.smx-badge {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold;
+}
+
+.smx-badge-admin {
+  @apply border-indigo-200 bg-indigo-50 text-indigo-700;
+}
+
+.smx-badge-manager {
+  @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+}
+
+.smx-badge-employee {
+  @apply border-sky-200 bg-sky-50 text-sky-700;
+}
+
+.smx-badge-active {
+  @apply border-transparent bg-emerald-50 text-emerald-700;
+}
+
+.smx-badge-inactive {
+  @apply border-transparent bg-rose-50 text-rose-700;
+}
+
+.smx-badge-pending {
+  @apply border-transparent bg-amber-50 text-amber-700;
+}
+
+.smx-spinner {
+  @apply h-8 w-8 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent;
+}

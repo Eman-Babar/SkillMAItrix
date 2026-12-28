@@ -1,0 +1,71 @@
+.smx-shell {
+  @apply min-h-screen bg-slate-50 lg:flex;
+}
+
+.smx-sidebar-desktop {
+  @apply hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col;
+}
+
+.smx-sidebar-panel {
+  @apply flex h-full flex-col bg-slate-900 text-slate-200;
+}
+
+.smx-sidebar-header {
+  @apply flex items-center justify-between border-b border-slate-800 px-4 py-4;
+}
+
+.smx-sidebar-nav {
+  @apply flex-1 space-y-5 overflow-y-auto px-3 py-4;
+}
+
+.smx-sidebar-section-title {
+  @apply px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500;
+}
+
+.smx-nav-link {
+  @apply flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white;
+}
+
+.smx-nav-link-active {
+  @apply bg-indigo-600 text-white shadow-sm hover:bg-indigo-600;
+}
+
+.smx-nav-module-tag {
+  @apply ml-2 shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-400;
+}
+
+.smx-sidebar-footer {
+  @apply border-t border-slate-800 p-3;
+}
+
+.smx-sidebar-user-card {
+  @apply rounded-xl bg-slate-800/70 p-3;
+}
+
+.smx-shell-main-wrap {
+  @apply flex min-h-screen flex-1 flex-col lg:pl-64;
+}
+
+.smx-topbar {
+  @apply sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6;
+}
+
+.smx-verify-banner {
+  @apply border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900 sm:px-6;
+}
+
+.smx-main-content {
+  @apply flex-1 p-4 sm:p-6 lg:p-8;
+}
+
+.smx-dev-mail-wrap {
+  @apply fixed bottom-4 right-4 z-50 max-w-sm;
+}
+
+.smx-dev-mail-trigger {
+  @apply flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-4 py-2.5 text-sm font-medium text-indigo-700 shadow-lg hover:bg-indigo-50;
+}
+
+.smx-dev-mail-panel {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-2xl;
+}

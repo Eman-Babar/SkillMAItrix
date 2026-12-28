@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: skillmatrix
+      POSTGRES_USER: skillmatrix
+      POSTGRES_PASSWORD: skillmatrix
+    ports:
+      - "5432:5432"
+    volumes:
+      - skillmatrix_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillmatrix -d skillmatrix"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://skillmatrix:skillmatrix@postgres:5432/skillmatrix
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  skillmatrix_postgres:
+

@@ -1,0 +1,59 @@
+.smx-page-lg {
+  @apply mx-auto max-w-6xl space-y-6;
+}
+
+.smx-page-md {
+  @apply mx-auto max-w-4xl space-y-6;
+}
+
+.smx-page-header {
+  @apply flex flex-wrap items-start justify-between gap-4;
+}
+
+.smx-page-title {
+  @apply text-2xl font-bold tracking-tight text-slate-900;
+}
+
+.smx-page-subtitle {
+  @apply mt-1 text-sm text-slate-600;
+}
+
+.smx-kpi-grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+.smx-two-col {
+  @apply grid grid-cols-1 gap-6 lg:grid-cols-2;
+}
+
+.smx-filter-bar {
+  @apply flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4;
+}
+
+.smx-table-shell {
+  @apply overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs;
+}
+
+.smx-table {
+  @apply min-w-full divide-y divide-slate-200 text-left text-sm;
+}
+
+.smx-thead {
+  @apply bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500;
+}
+
+.smx-th {
+  @apply px-5 py-3.5;
+}
+
+.smx-td {
+  @apply px-5 py-4;
+}
+
+.smx-session-list {
+  @apply divide-y divide-slate-100;
+}
+
+.smx-session-row {
+  @apply flex flex-wrap items-center justify-between gap-4 p-5;
+}
